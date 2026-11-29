@@ -1,0 +1,358 @@
+/**
+ * 加载页样式：只做"虚拟机起来之前"这一屏。
+ *
+ * 结构与尺寸对齐 DSH 官方 boot page（HARNESS + 圆环 spinner + 一行提示），启动屏消失后
+ * iframe 接着画同一张 boot page，切换时没有跳变。深色只跟系统走：DSH 的主题偏好存在
+ * guest 数据盘里，VM 起来之前页面读不到。
+ */
+
+:root {
+  color-scheme: light;
+
+  --boot-bg: #fff;
+  --boot-fg: #0f1115;
+  --boot-secondary: #61666b;
+  --boot-muted: #81858c;
+  --boot-line: rgb(0 0 0 / 10%);
+  --boot-accent: #0f1115;
+  --boot-danger: #ec1313;
+
+  --boot-radius: 12px;
+  --boot-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --boot-font-brand: var(--boot-font);
+  --boot-font-code:
+    "SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, Courier,
+    "PingFang SC", "Microsoft YaHei";
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --boot-bg: #151517;
+    --boot-fg: #f9fafb;
+    --boot-secondary: #cfd3d6;
+    --boot-muted: #adb2b8;
+    --boot-line: rgb(255 255 255 / 12%);
+    --boot-accent: #f9fafb;
+    --boot-danger: #f25a5a;
+  }
+}
+
+/* 与官方 boot page 的 `body[data-ds-dark-theme]` 同一套覆盖；页面自己不写这个属性，
+   保留它以便从 iframe 同步主题时不用改 CSS。 */
+body[data-ds-dark-theme] {
+  color-scheme: dark;
+  --boot-bg: #151517;
+  --boot-fg: #f9fafb;
+  --boot-secondary: #cfd3d6;
+  --boot-muted: #adb2b8;
+  --boot-line: rgb(255 255 255 / 12%);
+  --boot-accent: #f9fafb;
+  --boot-danger: #f25a5a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--boot-bg);
+  color: var(--boot-fg);
+  font: 14px/1.6 var(--boot-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 启动屏（对齐官方 boot page） */
+
+.boot {
+  height: 100%;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--boot-bg);
+}
+
+.boot__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: min(480px, 88vw);
+}
+
+.boot__wordmark {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--boot-fg);
+}
+
+/* content-box 是关键：官方 spinner 的 20px 是内容盒，加 2px 边框后外径 24px。
+   页面全局是 border-box，这里必须显式覆盖，否则圆环会小一圈。 */
+.boot__spinner {
+  position: relative;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  corner-shape: round;
+  border: 2px solid var(--boot-line);
+  animation: boot-spin 0.8s linear infinite;
+}
+
+.boot__spinner::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: conic-gradient(var(--boot-accent) var(--dsh-boot-arc, 72deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+
+@keyframes boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boot__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--boot-muted);
+  text-align: center;
+}
+
+/* 技术细节（端口、9p、数据盘模式…）：绝对定位在卡片下方，不参与 card 的高度计算。
+   这样有/没有 detail 时 HARNESS + spinner + hint 的位置都与官方 boot page 完全一致，
+   切到 iframe 那一刻不会整块文字上下跳。 */
+.boot__detail {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--boot-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.boot__detail:empty {
+  display: none;
+}
+
+/* 失败态（对齐官方 boot page 的 failed 区） */
+
+.boot__failure {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(56vh, 440px);
+  overflow: auto;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+body.failed .boot__failure {
+  display: flex;
+}
+
+body.failed .boot__spinner,
+body.failed .boot__hint,
+body.failed .boot__detail {
+  display: none;
+}
+
+.boot__failure-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--boot-fg);
+}
+
+.boot__failure-item {
+  margin: 0;
+  font-family: var(--boot-font-code);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--boot-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.boot__failure-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--boot-muted);
+}
+
+.boot__failure-hint code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--boot-fg) 7%, transparent);
+  font-family: var(--boot-font-code);
+  font-size: 11px;
+}
+
+/* 就绪后：iframe 铺满，启动屏退场 */
+
+#vm {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+body.revealing .boot,
+body.live .boot {
+  display: none;
+}
+
+body.revealing #vm,
+body.live #vm {
+  display: block;
+}
+
+/* DSH 运行中的壳控件 */
+
+[hidden] {
+  display: none !important;
+}
+
+.notices {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(680px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--boot-line);
+  border-radius: var(--boot-radius);
+  background: color-mix(in srgb, var(--boot-bg) 92%, transparent);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.notice--warn {
+  border-color: color-mix(in srgb, var(--boot-accent) 35%, transparent);
+}
+
+.notice--error {
+  border-color: color-mix(in srgb, var(--boot-danger) 40%, transparent);
+  color: var(--boot-danger);
+}
+
+.notice__text {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.notice__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 18px/1 var(--boot-font);
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.notice__close:hover {
+  background: var(--boot-line);
+  opacity: 1;
+}
+
+.sleep-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--boot-bg) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.sleep-overlay__panel {
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sleep-overlay__mark {
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.sleep-overlay__title {
+  margin: 0;
+  font: 500 20px/1.35 var(--boot-font-brand);
+}
+
+.sleep-overlay__detail,
+.sleep-overlay__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--boot-muted);
+}
+
+.sleep-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+body.sleeping #vm {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__spinner {
+    animation: none;
+  }
+}

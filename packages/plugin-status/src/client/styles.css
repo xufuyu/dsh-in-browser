@@ -1,0 +1,260 @@
+/* dshweb 设置页 section 的布局；控件样式来自 @dshweb/plugin-kit 的 BASE_CSS。 */
+.dshweb-status {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  min-width: 0;
+  color: var(--dsw-alias-label-primary, #1f2329);
+  font-size: 14px;
+  line-height: 22px;
+}
+.dshweb-status__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dshweb-status__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.dshweb-status__intro {
+  margin: 0;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 13px;
+  line-height: 20px;
+}
+.dshweb-status__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.dshweb-status__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dsw-alias-label-secondary, #646a73);
+}
+.dshweb-status__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary, #8f959e);
+}
+.dshweb-status__dot--ok {
+  background: var(--dsw-alias-state-success-primary, #22c55e);
+}
+.dshweb-status__dot--bad {
+  background: var(--dsw-alias-state-error-primary, #ef4444);
+}
+.dshweb-status__dot--warn {
+  background: var(--dsw-alias-state-warn-label, #f59e0b);
+}
+.dshweb-status__bannerStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dshweb-status__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 2px;
+}
+.dshweb-status__metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dshweb-status__metricCard {
+  gap: 8px;
+}
+.dshweb-status__metricHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dshweb-status__metricHead b {
+  color: var(--dsw-alias-label-secondary, #646a73);
+  font-weight: 500;
+}
+.dshweb-status__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 28px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.dshweb-status__figure strong {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.dshweb-status__figure span {
+  color: var(--dsw-alias-label-secondary, #646a73);
+  font-size: 13px;
+  line-height: 20px;
+}
+.dshweb-status__metricFoot {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 11px;
+  line-height: 16px;
+}
+.dshweb-status__bootGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dshweb-status__bootCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+}
+.dshweb-status__bootCell span {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 11px;
+  line-height: 16px;
+}
+.dshweb-status__bootCell b {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.dshweb-status__details {
+  padding-top: 6px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.04));
+}
+.dshweb-status__summary {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.dshweb-status__phaseList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+.dshweb-status__phaseList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dshweb-status__settingsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dshweb-status__settingRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  gap: 10px 16px;
+  align-items: start;
+}
+.dshweb-status__settingRowLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dshweb-status__settingRowLabel b {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.dshweb-status__settingRowLabel span {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 11px;
+  line-height: 16px;
+}
+.dshweb-status__saveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.dshweb-status__saveStatus {
+  margin-right: auto;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dshweb-status__probeList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dshweb-status__probe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.dshweb-status__probeOk {
+  color: var(--dsw-alias-state-success-primary, #16803c);
+}
+.dshweb-status__probeBad {
+  color: var(--dsw-alias-state-error-primary, #d83931);
+}
+@media (max-width: 480px) {
+  .dshweb-status__metricGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dshweb-status__settingRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dshweb-status__bootGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dshweb-status__about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dshweb-status__aboutLead {
+  margin: 0 0 4px;
+  color: var(--dsw-alias-label-secondary, #646a73);
+}
+.dshweb-status__about a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dshweb-status__aboutNote {
+  margin: 10px 0 0;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 12px;
+  line-height: 18px;
+}

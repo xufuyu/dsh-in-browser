@@ -1,0 +1,15 @@
+{
+  "name": "@dshweb/plugin-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSHWeb client 插件共享的 TSX 组件与 DSH token 样式；只被打进各自的 lib/client.js，不单独发布。",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "GPL-3.0-or-later"
+}

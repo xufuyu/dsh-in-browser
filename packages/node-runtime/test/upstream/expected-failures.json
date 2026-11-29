@@ -1,0 +1,173 @@
+{
+  "$comment": "当前已知的运行时语义差异：文件失败但原因已知，算 XFAIL（不拦 CI）。每条必须带 source（adapted|vendored，防止两种来源同名串档）+ 一行 reason；可选 match 是对首个失败行（name + message）的正则，原因变化时会被报成未预期失败，避免理由烂掉。修好后 runner 会报 XPASS，把条目删掉即可。tier=unsupported 的文件不在这里记（它们在 manifest 里就跳过）。shim 档（url/crypto/zlib）只算 conformance，逐字节差异不记。基线演进：task-33 第一版 38 条（2026-11-26）→ task-37 补 fs.rmSync 后 28 条：删掉 9 条 fs + 1 条 buffer（util.TextEncoder 随 defineLazyProperties 修好），fs 剩 4 条全是 upstream 宿主是 Windows 而运行时 platform=linux 的平台限制（浏览器里 guest 是 Linux，同一批用例应通过）。当前分布：url legacy 4、buffer 4、stream 1、string_decoder 2、util 3、assert 1、fs 4（Windows 宿主平台限制）、zlib 8、timers 1。",
+  "expectedFailures": [
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-url-parse-invalid-input.js",
+      "reason": "node:url 在运行时里被原生 URL/URLSearchParams 替换（tier=shim），legacy url.parse 的非法输入校验与错误类型不同",
+      "match": "Missing expected exception"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-url-parse-query.js",
+      "reason": "node:url 被原生 URL 替换，没有 legacy 的 url.Url 构造函数（tier=shim）",
+      "match": "url\\.Url is not a constructor"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-url-relative.js",
+      "reason": "node:url 被原生 URL 替换，没有 legacy 的 url.resolveObject（tier=shim）",
+      "match": "resolveObject is not a function"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-url-urltooptions.js",
+      "reason": "node:url 被原生 URL 替换，urlToHttpOptions 的 port 类型/agent 处理与 Node 不同（tier=shim）",
+      "match": "'21' !== 21"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-buffer-arraybuffer.js",
+      "reason": "Buffer 对 ArrayBuffer 子类视图的校验分支与 Node 不同：自定义 AB 上取 byteLength 抛 TypeError，Node 抛 ERR_INVALID_ARG_TYPE",
+      "match": "ArrayBuffer\\.prototype\\.byteLength|ERR_INVALID_ARG_TYPE"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-buffer-badhex.js",
+      "reason": "Buffer.from(hex) 对非法十六进制串的长度/错误处理与 Node 不同",
+      "match": "2 !== 0"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-buffer-copy.js",
+      "reason": "Buffer.copy 在零长度/重叠边界下多写入 0 字节，与 Node 的复制语义不同",
+      "match": "deep-equal"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-buffer-write.js",
+      "reason": "Buffer.write 在部分编码/边界（utf16le、越界长度）上的返回值与 Node 不同",
+      "match": "1 !== 0"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-stream-backpressure.js",
+      "reason": "Readable 贪婪填充/highWaterMark 背压调度与 Node 不同：_read/write 回调次数不足，5s 未满足 mustCall 账本",
+      "match": "mustCall 期望的回调没有"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-string-decoder.js",
+      "reason": "StringDecoder 对 ArrayBufferView/跨 chunk 边界的解码输出与 Node 原生 decoder 不同",
+      "match": "strictly equal"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-string-decoder-fuzz.js",
+      "reason": "StringDecoder 在 latin1/utf8/ucs2 随机分块下与原生 decoder 不一致（自写解码是近似实现）",
+      "match": "Mismatch"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-util-format.js",
+      "reason": "util.format('%o') 对自定义构造函数 + null-prototype 对象的显示名与 Node 不同（[Object: null prototype] vs [Foo: null prototype]）",
+      "match": "null prototype"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-util-exception-with-host-port.js",
+      "reason": "uvException/errno 映射不完整：host/port 字段缺失导致 RangeError（\"err\" 收到 NaN），Node 会拼出带 host:port 的错误消息",
+      "match": "out of range"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-util-getcallsites-preparestacktrace.js",
+      "reason": "util.prepareStackTrace/getCallSites 是栈文本+数组迭代的近似实现，帧序号断言（0 !== 1）与真 V8 结构化栈不同",
+      "match": "function should not have been called"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-assert-calltracker-calls.js",
+      "reason": "getCallSites 用栈文本+数组迭代近似，用例故意 patch 的 %ArrayIteratorPrototype%.next 在 getCallSites 里被触发（真 Node 用 V8 结构化栈，不碰 ArrayIterator）",
+      "match": "ArrayIteratorPrototype"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-fs-chmod.js",
+      "reason": "平台限制（非运行时缺口）：upstream 回归的宿主是 Windows 而运行时按 platform=linux 跑 POSIX 分支；Windows 的 chmod 只能切只读位，POSIX 分支要求的精确 mode 断言（438 !== 511）在宿主上无法满足。浏览器里 guest/capd 是真 Linux，同一用例应通过。",
+      "match": "438 !== 511"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-fs-chmod-mask.js",
+      "reason": "平台限制（非运行时缺口）：Windows 宿主的 chmod 只映射只读属性，不保留 0o777 的 mode 位；用例在 POSIX 分支断言精确 mode（438 !== 511）。浏览器里 guest/capd 是真 Linux。",
+      "match": "438 !== 511"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-fs-mkdir-mode-mask.js",
+      "reason": "平台限制（非运行时缺口）：Windows 宿主 mkdir 不应用 POSIX mode（目录恒 drwxrwxrwx 0o777），用例期望 0o644（438 !== 420）。浏览器里 guest/capd 是真 Linux，mkdir 会按 mode 落位。",
+      "match": "438 !== 420"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-fs-read-file-sync.js",
+      "reason": "平台限制（非运行时缺口）：文件内容是通的，只剩 mode 断言 —— Windows 宿主不应用 umask（新建文件恒 0o666），而运行时 process.umask 是 POSIX 默认 0o22、期望 0o644（438 !== 420）。浏览器里 guest/capd 是真 Linux。",
+      "match": "file permissions for|438 !== 420"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-convenience-methods.js",
+      "reason": "zlib 是 fflate 替身，只实现 gzip/deflate 的同步 convenience 子集：异步回调路径没有引擎状态机（读 'engine' 崩溃）",
+      "match": "reading 'engine'"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-create-raw.js",
+      "reason": "zlib 替身没有暴露 DeflateRaw/Gunzip 等 stream 构造函数（instanceof 右侧 undefined）",
+      "match": "instanceof"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-empty-buffer.js",
+      "reason": "zlib 替身没有 Brotli（brotliCompressSync 显式报 unavailable）",
+      "match": "brotli"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-from-string.js",
+      "reason": "zlib 替身没有 unzip（自动检测 gzip/deflate 的 convenience 方法）",
+      "match": "unzip is not a function"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-kmaxlength-rangeerror.js",
+      "reason": "zlib 替身未实现 maxOutputLength/kMaxLength 的超限校验（期望 RangeError 没抛）",
+      "match": "false == true"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-not-string-or-buffer.js",
+      "reason": "zlib 替身的参数校验错误消息与 Node 不同（缺 'The \"buffer\" argument must be of type ...' 文案）",
+      "match": "只接受 string"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-object-write.js",
+      "reason": "zlib 替身没有 Gunzip 构造函数（只有同步 convenience 方法）",
+      "match": "Gunzip is not a constructor"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-zlib-zero-byte.js",
+      "reason": "zlib 替身没有 Compressor 基类/构造器（stream 面未实现）",
+      "match": "Compressor is not a constructor"
+    },
+    {
+      "source": "vendored",
+      "file": "test/parallel/test-timers-interval-throw.js",
+      "reason": "timer 回调抛错没有派发给运行时的 process.on('uncaughtException') 监听者（真 Node 会派发并继续重排 interval）",
+      "match": "IntervalError"
+    }
+  ]
+}

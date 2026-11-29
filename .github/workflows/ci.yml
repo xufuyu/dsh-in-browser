@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Build plugin client bundles
+        run: pnpm client:build
+
+      - name: Verify plugin client bundles
+        run: pnpm client:check
+
+      # node-runtime 的单测必须用仓库 pinned 的 Node 24.22.3：系统 Node 22/24 的
+      # Buffer / MessagePort 行为不同，会出假失败（见 AGENTS.md §9）。
+      - name: Build Node lib bundle
+        run: pnpm --filter @dshweb/node-runtime build:lib
+
+      - name: Unit tests
+        run: |
+          set -euo pipefail
+          ROOT="$PWD"
+          NODE="$ROOT/node_modules/.bin/node"
+          "$NODE" --version
+          "$NODE" --test packages/runtime/test/*.test.mjs
+          "$NODE" --test packages/image/test/*.test.mjs
+          "$NODE" --test packages/tools/test/*.test.mjs
+          "$NODE" --test packages/plugin-status/test/*.test.mjs
+          "$NODE" --test packages/plugin-preview/test/*.test.mjs
+          "$NODE" --test packages/plugin-files/test/*.test.mjs
+          (cd packages/node-runtime && "$NODE" --test test/*.test.mjs)

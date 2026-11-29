@@ -1,0 +1,62 @@
+node_modules/
+dist/
+.cache/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+
+# 镜像构建的中间产物（capd 交叉编译产物 / profile dump / `--dump-config` 用的宿主 HOME）。
+# 整体可删，`pnpm image:build` 重建。镜像本体（dist/image）与树容器在 packages/image/dist。
+packages/image/.work/
+
+public/images/*.tar.gz
+public/images/*.bin
+
+# alpine 发行版镜像（页面按 Range 懒读，必须能被静态服务器按范围取到）。
+packages/app/public/images/*.erofs
+# `/opt/dsh` 的宿主侧只读树（pnpm image:blob → worker:assets 拷贝过来）。
+packages/app/public/images/*.bin
+
+# 由 `worker:assets` 生成的 Worker 运行时资源。
+packages/app/public/dsh-runtime/
+
+# 由 `classic:build` 从 src/classic/*.ts 生成的经典脚本。
+packages/app/public/proxy-ws.js
+packages/app/public/multi-tab-broker.js
+
+# 官方 Web shell 的静态产物（build/dsh-frontend.mjs 从镜像里的 dsh-web-frontend/dist 产出）
+public/webclient/
+
+# 只读参考物，不属于本仓库
+vendor/
+ref/
+
+# 本地包的构建产物（client:build 生成的 lib/client.js 等）。
+# 不能忽略整个 lib/ 目录，否则下面的 index.js 例外无法生效。
+packages/*/lib/*
+# 例外：插件的 Node 半边（lib/index.js）是手写源码，必须入库；
+# lib/client.js 是 rolldown 产物，由 image:build/client:build 重建。
+!packages/plugin-*/lib/index.js
+
+# Rust 的构建产物（capd）
+packages/capd/target/
+
+
+# Node 内建模块源码包（由 tools/build-node-lib.mjs 从 Node 二进制导出）
+packages/node-runtime/vendor/
+
+
+# 运行时的 vendored 资源（构建期从 packages/node-runtime/vendor 复制）
+packages/app/public/node-runtime/
+# 运行时资产清单（worker:assets 生成，Vite 通过 virtual:runtime-assets 内联）
+packages/app/.generated/
+packages/app/public/runtime-assets.json
+
+# 本地 trace 分析产物（含数百 MB trace.json，不入库）
+.trace-analysis/
+
+# 根目录临时验证脚本/截图（tmp-* 不入库）
+/tmp-*
+
+target

@@ -1,0 +1,25 @@
+# Cloudflare Pages 的响应头（构建时随 `public/` 拷进 `dist/`）。
+#
+# cross-origin isolation 是硬要求：unkernel 的 kernel 用 SharedArrayBuffer，浏览器只在
+# COOP: same-origin + COEP: require-corp 同时存在时才给 `crossOriginIsolated = true`。
+# 与 `vite.config.ts` 的 dev/preview 头保持一致；Pages 上不能漏。
+#
+# 大产物 `/images/*` 由 `functions/images/[[path]].ts` 提供，它在响应里自己设
+# Cache-Control / Accept-Ranges，不经过这个文件。
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+
+/app-assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/node-runtime/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache

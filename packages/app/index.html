@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek Harness</title>
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/boot.css" />
+  </head>
+  <body>
+    <!--
+      加载页：虚拟机起来之前唯一可见的界面。结构与视觉对齐 DSH 官方 boot page
+      （HARNESS 字标 + 圆环进度 + 一行提示），切到 iframe 时布局不跳变；文案来自
+      `main.ts` 的 `PHASE_HINTS`。
+    -->
+    <div class="boot" data-dsh-boot>
+      <main class="boot__card">
+        <div class="boot__wordmark">HARNESS</div>
+        <div id="spinner" class="boot__spinner" data-dsh-boot-spinner aria-hidden="true"></div>
+        <p id="phase" class="boot__hint" role="status" aria-live="polite">正在准备启动…</p>
+        <p id="detail" class="boot__detail"></p>
+
+        <section id="failure" class="boot__failure" role="alert" aria-live="assertive">
+          <p class="boot__failure-title">启动失败</p>
+          <pre id="error" class="boot__failure-item" hidden></pre>
+          <p class="boot__failure-hint">刷新页面可重试</p>
+        </section>
+      </main>
+    </div>
+
+    <div id="notices" class="notices" role="status" aria-live="polite"></div>
+
+    <iframe id="vm" title="DeepSeek Harness"></iframe>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

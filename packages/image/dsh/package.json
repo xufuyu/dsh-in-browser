@@ -1,0 +1,12 @@
+{
+  "name": "dshweb-image-tree",
+  "private": true,
+  "version": "0.0.0",
+  "description": "镜像里的 DSH 运行时树。版本必须与仓库根 pnpm-workspace.yaml 的 catalog 一致（install.ts 会校验）。",
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-base": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-web-app": "0.2.2-rc.5",
+    "@img/sharp-wasm32": "0.35.5"
+  }
+}

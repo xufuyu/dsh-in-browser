@@ -1,0 +1,228 @@
+{
+  "generatedBy": "node 24.22.3",
+  "cases": [
+    {
+      "name": "basic-annotation",
+      "ok": true,
+      "value": "const x         = 1;\nexport { x };\n"
+    },
+    {
+      "name": "basic-no-options",
+      "ok": true,
+      "value": "const x         = 1"
+    },
+    {
+      "name": "interface-type-alias",
+      "ok": true,
+      "value": "                         \n                           \nconst value    = { a: 'a', b: 1 };\nexport { value };\n"
+    },
+    {
+      "name": "generics-as-satisfies",
+      "ok": true,
+      "value": "function f   (x   )    { return x; }\nconst y = f        ('a')                     ;\nconst z = { a: 1 }                                 ;\nexport { y, z };\n"
+    },
+    {
+      "name": "class-param-property-strip",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX",
+        "message": "TypeScript parameter property is not supported in strip-only mode"
+      }
+    },
+    {
+      "name": "class-fields-strip",
+      "ok": true,
+      "value": "class C { x         = 1;         y         ;          z = 2; }\nexport { C };\n"
+    },
+    {
+      "name": "enum-strip",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX",
+        "message": "TypeScript enum is not supported in strip-only mode"
+      }
+    },
+    {
+      "name": "enum-transform",
+      "ok": true,
+      "value": "var E = /*#__PURE__*/ function(E) {\n    E[E[\"A\"] = 0] = \"A\";\n    E[E[\"B\"] = 1] = \"B\";\n    return E;\n}(E || {});\nexport { E };\n"
+    },
+    {
+      "name": "namespace-strip",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX",
+        "message": "TypeScript namespace declaration is not supported in strip-only mode"
+      }
+    },
+    {
+      "name": "namespace-transform",
+      "ok": true,
+      "value": "(function(N) {\n    N.a = 1;\n})(N || (N = {}));\nexport { N };\nvar N;\n"
+    },
+    {
+      "name": "decorator-strip",
+      "ok": true,
+      "value": "function dec(t         , c         )       {}\n@dec\nclass D {}\nexport { D };\n"
+    },
+    {
+      "name": "decorator-transform",
+      "ok": true,
+      "value": "function dec(t, c) {}\n@dec\nclass D {\n}\nexport { D };\n"
+    },
+    {
+      "name": "import-type",
+      "ok": true,
+      "value": "                                \nimport {         c } from './b.ts';\n                  \nexport { c };\n"
+    },
+    {
+      "name": "declare-abstract-override",
+      "ok": true,
+      "value": "                        \n         class Base {                     }\nclass Sub extends Base {          m()       {} }\nexport { Sub, d };\n"
+    },
+    {
+      "name": "shebang",
+      "ok": true,
+      "value": "#!/usr/bin/env node\nconst x         = 1;\n"
+    },
+    {
+      "name": "bom",
+      "ok": true,
+      "value": "const x         = 1;\n"
+    },
+    {
+      "name": "source-url",
+      "ok": true,
+      "value": "const x         = 1;\n\n\n//# sourceURL=file:///tmp/x.ts"
+    },
+    {
+      "name": "source-url-empty",
+      "ok": true,
+      "value": "const x         = 1;\n"
+    },
+    {
+      "name": "source-map-transform",
+      "ok": true,
+      "value": "const x = 1;\n\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIiJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQSxNQUFNLElBQVkifQ=="
+    },
+    {
+      "name": "source-map-transform-url",
+      "ok": true,
+      "value": "var E = /*#__PURE__*/ function(E) {\n    E[E[\"A\"] = 0] = \"A\";\n    return E;\n}(E || {});\nexport { E };\n\n\n//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImZpbGU6Ly8vdG1wL2VudW0udHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsSUFBQSxBQUFLLDJCQUFBOztXQUFBO0VBQUE7QUFDTCxTQUFTLENBQUMsR0FBRyJ9"
+    },
+    {
+      "name": "source-map-strip-rejected",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_VALUE",
+        "message": "The property 'options.sourceMap' must be one of: false, undefined. Received true"
+      }
+    },
+    {
+      "name": "ptc-program-prefix",
+      "ok": true,
+      "value": "async function __dsh_program__() {\nconst x         = 1;\nreturn x;\n}"
+    },
+    {
+      "name": "invalid-syntax",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_INVALID_TYPESCRIPT_SYNTAX",
+        "message": "Unexpected token `=`. Expected yield, an identifier, [ or {"
+      }
+    },
+    {
+      "name": "invalid-syntax-typed",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_INVALID_TYPESCRIPT_SYNTAX",
+        "message": "Unexpected token `=`. Expected an identifier, void, yield, null, await, break, a string literal, a numeric literal, true, false, `, -, import, this, typeof, {, [, ("
+      }
+    },
+    {
+      "name": "jsx",
+      "ok": false,
+      "error": {
+        "name": "SyntaxError",
+        "code": "ERR_INVALID_TYPESCRIPT_SYNTAX",
+        "message": "Expression expected"
+      }
+    },
+    {
+      "name": "code-not-string",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_TYPE",
+        "message": "The \"code\" argument must be of type string. Received type number (123)"
+      }
+    },
+    {
+      "name": "options-null",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_TYPE",
+        "message": "The \"options\" argument must be of type object. Received null"
+      }
+    },
+    {
+      "name": "options-bad-mode",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_VALUE",
+        "message": "The property 'options.mode' must be one of: 'strip', 'transform'. Received 'bogus'"
+      }
+    },
+    {
+      "name": "options-source-map-not-bool",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_TYPE",
+        "message": "The \"options.sourceMap\" property must be of type boolean. Received type string ('yes')"
+      }
+    },
+    {
+      "name": "options-source-url-not-string",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "code": "ERR_INVALID_ARG_TYPE",
+        "message": "The \"options.sourceUrl\" property must be of type string. Received type number (5)"
+      }
+    },
+    {
+      "name": "crlf",
+      "ok": true,
+      "value": "const x         = 1;\r\nconst y         = 'a';\r\n"
+    },
+    {
+      "name": "unicode-chinese",
+      "ok": true,
+      "value": "const 变量         = 1;\nexport { 变量 };\n"
+    },
+    {
+      "name": "jsdoc",
+      "ok": true,
+      "value": "/** @type {number} */\nconst x = 1;\n"
+    },
+    {
+      "name": "import-attributes",
+      "ok": true,
+      "value": "import data from './x.json' with { type: 'json' };\nexport { data };\n"
+    },
+    {
+      "name": "empty",
+      "ok": true,
+      "value": ""
+    }
+  ]
+}

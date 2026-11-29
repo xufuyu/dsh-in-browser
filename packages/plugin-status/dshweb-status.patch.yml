@@ -1,0 +1,15 @@
+# @dshweb/status 的**启动 overlay patch**：DSHWeb 镜像装配把它写到
+# `/opt/dsh/dshweb/status.patch.yml`，启动器（dsh-launcher 的 startProfile）把它作为
+# `patchFiles` 传给 `runProfile` —— 于是每次启动都会把下面这一行插进 Loader。
+#
+# 为什么用**绝对路径**而不是包名：
+#   * app-boot 的 `anchorInsertedPluginNames()` 会把绝对路径 / file: URL 转成 file URL，
+#     不依赖 profile 的 node_modules 解析链；
+#   * 我们没有（也不想）在 profile 里给 `@dshweb` scope 建软链，用包名会解析不到。
+#
+# 为什么用 overlay 而不是改 profile 的 cordis.patch.yml：
+#   * overlay 只读、随镜像版本走，不污染 /data 里用户的 profile 配置；
+#   * 也不和 launcher 写本地 LLM provider patch 的逻辑抢同一个文件。
+- insert:
+    - id: dshweb-status
+      name: /opt/dsh/node_modules/@dshweb/status/lib/index.js

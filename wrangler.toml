@@ -1,0 +1,10 @@
+# Cloudflare Pages 配置：https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "dsh-in-browser"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "packages/app/dist"
+
+# 两个超 25 MiB 的镜像产物走 R2，由 functions/images/[[path]].ts 同源代理。
+[[r2_buckets]]
+binding = "BLOBS"
+bucket_name = "dsh-in-browser-blobs"

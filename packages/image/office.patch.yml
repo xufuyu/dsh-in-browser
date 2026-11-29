@@ -1,0 +1,10 @@
+# DSHWeb 的 Office 关闭层。
+#
+# `tool-office` 的 preset 行由 packages/image/src/build/office.ts 在装配期删除
+# （同 id 的两行无法用一条 patch 同时命中）；这里只关唯一 id 的两个 Host 行：
+#   - office-kit：LibreOffice 转换/渲染服务，引擎不在镜像里；
+#   - skill-office：它引用的 office_render/convert/recalculate 工具已被移除。
+- id: office-kit
+  disabled: true
+- id: skill-office
+  disabled: true

@@ -1,0 +1,43 @@
+{
+  "name": "dshweb",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @dshweb/app dev",
+    "build": "pnpm --filter @dshweb/app build",
+    "worker:assets": "pnpm --filter @dshweb/app run worker:assets",
+    "preview": "pnpm --filter @dshweb/app preview",
+    "typecheck": "tsc -p packages/runtime/tsconfig.json --noEmit && tsc -p packages/node-runtime/tsconfig.json --noEmit && tsc -p packages/image/tsconfig.json --noEmit && tsc -p packages/plugin-kit/tsconfig.json --noEmit && tsc -p packages/plugin-status/tsconfig.json --noEmit && tsc -p packages/plugin-preview/tsconfig.json --noEmit && tsc -p packages/plugin-files/tsconfig.json --noEmit && tsc -p packages/app/tsconfig.json --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "node packages/tools/src/lint-fix.mjs",
+    "image:tree": "pnpm --filter @dshweb/image run tree",
+    "client:build": "pnpm --filter @dshweb/image run client",
+    "client:check": "pnpm --filter @dshweb/image run client:check",
+    "image:build": "pnpm --filter @dshweb/image run build",
+    "image:capd": "pnpm --filter @dshweb/image run capd",
+    "image:blob": "pnpm --filter @dshweb/image run blob",
+    "image:probe": "pnpm --filter @dshweb/image run probe:capability",
+    "image:clean": "pnpm --filter @dshweb/image run clean",
+    "wisp": "node packages/tools/src/wisp-server.mjs",
+    "test:wisp": "node --test packages/tools/test/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "18.3.27",
+    "node": "^24.22.3",
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.0"
+  },
+  "dependencies": {
+    "unkernel": "catalog:"
+  }
+}

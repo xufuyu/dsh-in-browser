@@ -1,0 +1,58 @@
+{
+  "$comment": "public builtin smoke 的已知失败：test/builtins-smoke.test.mjs 会遍历模块列表逐个 require，**未登记的失败直接让测试失败**，所以每条必须是一行原因 + 期望错误码。code 是主判据（严格相等）；code=null 时必须给 match（对错误消息的正则）防止理由烂掉；修好之后测试只报 XPASS 提示、不拦 CI，届时删掉条目。inBuiltinModules 表示该模块是否在运行时的 module.builtinModules 里（私有 `_*` 模块也会 smoke，但不在列表里）。",
+  "expectedFailures": [
+    {
+      "id": "domain",
+      "inBuiltinModules": true,
+      "code": null,
+      "match": "hasUncaughtExceptionCaptureCallback",
+      "reason": "node:domain 需要 process.hasUncaughtExceptionCaptureCallback()，process 假面没实现；domain 已废弃，受影响的主要是 repl"
+    },
+    {
+      "id": "inspector",
+      "inBuiltinModules": true,
+      "code": "ERR_INSPECTOR_NOT_AVAILABLE",
+      "reason": "浏览器 Worker 里没有 V8 inspector；模块 require 即抛 Node 同款 ERR_INSPECTOR_NOT_AVAILABLE（诚实失败）"
+    },
+    {
+      "id": "inspector/promises",
+      "inBuiltinModules": true,
+      "code": "ERR_INSPECTOR_NOT_AVAILABLE",
+      "reason": "同上，require('inspector/promises') 转 require('inspector') 时抛 ERR_INSPECTOR_NOT_AVAILABLE"
+    },
+    {
+      "id": "repl",
+      "inBuiltinModules": true,
+      "code": null,
+      "match": "hasUncaughtExceptionCaptureCallback",
+      "reason": "node:repl 的 require 链加载 node:domain，而 domain 需要 process.hasUncaughtExceptionCaptureCallback()（process 假面缺该 API）"
+    },
+    {
+      "id": "sqlite",
+      "inBuiltinModules": true,
+      "code": "ERR_BINDING_NOT_IMPLEMENTED",
+      "match": "internalBinding\\('sqlite'\\)",
+      "reason": "SQLite 的 C++ binding 未实现；浏览器运行时里也不计划接，require 如实抛 ERR_BINDING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "test",
+      "inBuiltinModules": true,
+      "code": null,
+      "match": "DefaultSerializer is not a constructor",
+      "reason": "node:test 加载 internal/test_runner/runner，需要 v8.DefaultSerializer；v8 被 src/v8-shim 替换且没有序列化 API（上游测试因此用 node-test-shim 替身）"
+    },
+    {
+      "id": "trace_events",
+      "inBuiltinModules": true,
+      "code": "ERR_TRACE_EVENTS_UNAVAILABLE",
+      "reason": "浏览器 Worker 里没有 trace events 后端；模块 require 即抛 Node 同款 ERR_TRACE_EVENTS_UNAVAILABLE（诚实失败）"
+    },
+    {
+      "id": "zlib/iter",
+      "inBuiltinModules": true,
+      "code": "ERR_BINDING_NOT_IMPLEMENTED",
+      "match": "internalBinding\\('zlib'\\)",
+      "reason": "zlib/iter 走 internal/streams/iter/transform，加载期取 internalBinding('zlib')；zlib 公开模块被 fflate 替身换掉了，但 iter 这层没有"
+    }
+  ]
+}

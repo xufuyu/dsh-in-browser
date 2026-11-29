@@ -1,0 +1,54 @@
+{
+  "profile": "alpine-v3.20-aarch64",
+  "repo": "https://dl-cdn.alpinelinux.org/alpine/v3.20/main/aarch64",
+  "description": "Alpine Linux v3.20（musl / aarch64）官方二进制包：给 guest 提供真 bash。构建期下载 + sha256 校验；失败时退回 busybox sh 参数翻译（见 packages/image/src/build/extras.ts）。",
+  "apks": [
+    {
+      "name": "bash-5.2.26-r0.apk",
+      "sha256": "081b0a361203d37732fdc65412c9bb2d5944e7dc198c76d23b4cb30743d8c461",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://www.gnu.org/software/bash/bash.html",
+      "upstreamSource": "https://ftp.gnu.org/gnu/bash/bash-5.2.26.tar.gz",
+      "aportsCommit": "cafa24fc3e34934ba91ec3a55967c5cc229b0ad8"
+    },
+    {
+      "name": "readline-8.2.10-r0.apk",
+      "sha256": "9e69da5ea8ff8c0bdde1ffa272ec4287684eebda8fdfe0f4a45d842d0ff787e6",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://tiswww.cwru.edu/php/chet/readline/rltop.html",
+      "upstreamSource": "https://ftp.gnu.org/gnu/readline/readline-8.2.tar.gz（另加 8.2.010 补丁集，见 aports）",
+      "aportsCommit": "82a5be9089f27b90b06a0b58392a1e1402483dfc"
+    },
+    {
+      "name": "libncursesw-6.4_p20240420-r2.apk",
+      "sha256": "0def98cbfab5e85e4ddfacd85840d79039f60a7e9a7717294ffa68a9c63370d8",
+      "license": "X11",
+      "homepage": "https://invisible-island.net/ncurses/",
+      "upstreamSource": "https://invisible-island.net/archives/ncurses/",
+      "aportsCommit": "d402323fc5862f479ec929cfb205cfcdb15ef6af"
+    }
+  ],
+  "files": [
+    {
+      "apk": "bash-5.2.26-r0.apk",
+      "from": "bin/bash",
+      "to": "bin/bash.real",
+      "mode": 493,
+      "sha256": "edc8c7ca89d3256b9db75e40fd1b9b26baa2da262cda177ed5b614791c99cddf"
+    },
+    {
+      "apk": "readline-8.2.10-r0.apk",
+      "from": "usr/lib/libreadline.so.8.2",
+      "to": "lib/libreadline.so.8",
+      "mode": 493,
+      "sha256": "3f7f800a2cb18fa1e9540c27681a3d9291d551f6e340128ad43728a42de4cb5f"
+    },
+    {
+      "apk": "libncursesw-6.4_p20240420-r2.apk",
+      "from": "usr/lib/libncursesw.so.6.4",
+      "to": "lib/libncursesw.so.6",
+      "mode": 493,
+      "sha256": "d577a20d98b5f4b47ddf98c159ee3c37f86d1d316de54b7a4c42992e5dbc9cfb"
+    }
+  ]
+}

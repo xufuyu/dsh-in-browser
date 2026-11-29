@@ -1,0 +1,425 @@
+/*
+ * 文件页样式：只用 DSH 的 --dsw-alias-* token，跟随主题。
+ *
+ * 布局约束：只有一条路径栏；目录是"进入"而不是展开的树；所有文件操作走右键菜单。
+ */
+
+.df-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dsw-alias-label-primary, #1f2329);
+  background: transparent;
+}
+
+.df-title {
+  font-size: 12px;
+  color: var(--dsw-alias-label-primary, #1f2329);
+}
+
+/* 路径栏：唯一的一行 chrome。 */
+
+.df-path {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 6px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.06));
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: text;
+}
+
+.df-path::-webkit-scrollbar {
+  display: none;
+}
+
+.df-path__crumb {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 1px 3px;
+  border-radius: 4px;
+  color: var(--dsw-alias-label-secondary, #646a73);
+  cursor: pointer;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 0 auto;
+}
+
+.df-path__crumb:hover {
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+  color: var(--dsw-alias-label-primary, #1f2329);
+}
+
+.df-path__crumb.is-current {
+  color: var(--dsw-alias-label-primary, #1f2329);
+  font-weight: 500;
+}
+
+.df-path__sep {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  opacity: 0.7;
+  font-size: 10px;
+  flex: 0 0 auto;
+}
+
+/* 空白区：点它进入编辑；路径长到没有空白时，整条路径栏的 padding 仍是热区。 */
+.df-path__spacer {
+  flex: 1 0 14px;
+  align-self: stretch;
+}
+
+.df-path__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-warn-label, #f59e0b);
+  vertical-align: middle;
+}
+
+.df-path__badge {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 10px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));
+  border-radius: 4px;
+}
+
+.df-path__save {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--dsw-alias-brand-primary, #4d6bfe);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.df-path__input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  border: 0.5px solid var(--dsw-alias-brand-primary, #4d6bfe);
+  border-radius: 5px;
+  background: var(--dsw-alias-bg-base, #fff);
+  color: var(--dsw-alias-label-primary, #1f2329);
+  font: inherit;
+  font-size: 11.5px;
+  outline: none;
+}
+
+/* 目录列表 */
+
+.df-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 0 12px;
+  outline: none;
+}
+
+.df-row {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  cursor: pointer;
+  color: var(--dsw-alias-label-primary, #1f2329);
+  outline: none;
+}
+
+.df-row:hover {
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+}
+
+.df-row.is-selected {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 12%, transparent);
+}
+
+.df-row:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-brand-primary, #4d6bfe);
+}
+
+.df-row.is-editing,
+.df-row.is-editing:hover {
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+}
+
+.df-row__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+}
+
+.df-row.is-dir .df-row__icon {
+  color: var(--dsw-alias-brand-primary, #4d6bfe);
+}
+
+.df-row__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.df-row__link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+}
+
+.df-row__size,
+.df-row__time {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.df-row__size {
+  width: 58px;
+  text-align: right;
+}
+
+.df-row__time {
+  width: 78px;
+  text-align: right;
+}
+
+.df-row__input {
+  flex: 1;
+  min-width: 0;
+  height: 21px;
+  padding: 0 4px;
+  border: 0.5px solid var(--dsw-alias-brand-primary, #4d6bfe);
+  border-radius: 4px;
+  background: var(--dsw-alias-bg-base, #fff);
+  color: var(--dsw-alias-label-primary, #1f2329);
+  font: inherit;
+  font-size: 11.5px;
+  outline: none;
+}
+
+/* 空态 / 加载 / 错误 / 图片 */
+
+.df-note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.df-note p {
+  margin: 0;
+  word-break: break-all;
+}
+
+.df-note--error {
+  color: var(--dsw-alias-state-error-primary, #d83931);
+}
+
+.df-note__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.df-image {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  text-align: center;
+}
+
+.df-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+}
+
+.df-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 底栏：一薄行，计数 / 文件信息 / 提示 / 操作进度。 */
+
+.df-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 22px;
+  padding: 0 8px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.06));
+  font-size: 10.5px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+}
+
+.df-foot__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.df-foot__text.is-error {
+  color: var(--dsw-alias-state-error-primary, #d83931);
+}
+
+.df-foot.is-clickable .df-foot__text {
+  cursor: pointer;
+}
+
+.df-foot__meta {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 右键菜单 */
+
+.df-menu {
+  position: absolute;
+  z-index: 30;
+  min-width: 184px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-base, #fff);
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  font-size: 11.5px;
+}
+
+.df-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  color: var(--dsw-alias-label-primary, #1f2329);
+  text-align: left;
+  cursor: pointer;
+}
+
+.df-menu__item:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-module-platform, #f5f6f7);
+}
+
+.df-menu__item:disabled {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.df-menu__item.is-danger {
+  color: var(--dsw-alias-state-error-primary, #d83931);
+}
+
+.df-menu__hint {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+}
+
+.df-menu__sep {
+  height: 0.5px;
+  margin: 4px 6px;
+  background: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.08));
+}
+
+/* 确认弹层：删除 / 放弃修改 / 冲突。 */
+
+.df-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.df-modal__card {
+  width: min(300px, 88%);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-base, #fff);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.df-modal__title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.df-modal__text {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--dsw-alias-label-secondary, #646a73);
+  word-break: break-all;
+}
+
+.df-modal__text code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--dsw-alias-label-primary, #1f2329);
+}
+
+.df-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* 隐藏的文件选择器（上传走右键菜单） */
+.df-upload {
+  display: none;
+}
+
+.df-root--nobridge {
+  padding: 12px;
+}

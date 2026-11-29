@@ -1,0 +1,9 @@
+# @dshweb/preview 作为**普通 bundle** 被选中时插入的 Loader 行（见 package.json 的 dsh.bundle）。
+#
+# DSHWeb 的默认启用走的是「--patch overlay」：镜像装配会把 dshweb-preview.patch.yml 拷到
+# /opt/dsh/dshweb/preview.patch.yml，启动器把它作为 patchFiles 交给 runProfile，所以默认
+# 不需要在 profile 里安装这个 bundle。这份文件留给「按普通 bundle 安装/启用」的路径
+# （profile package.json 依赖 + dsh.profile.bundles 选中时由 bundle patch 插入）。
+- insert:
+    - id: dshweb-preview
+      name: "@dshweb/preview"

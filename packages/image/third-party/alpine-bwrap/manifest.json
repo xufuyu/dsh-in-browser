@@ -1,0 +1,39 @@
+{
+  "profile": "alpine-edge-aarch64",
+  "repo": "https://dl-cdn.alpinelinux.org/alpine/edge/main/aarch64",
+  "description": "Alpine Linux edge（musl / aarch64）官方二进制包：给 guest 提供 bubblewrap（DSH workspace-write sandbox 的 runner）。构建期下载 + sha256 校验；失败时告警并回退（sandbox 保持 unavailable，不假装 full enforcement，见 packages/image/src/build/extras.ts）。",
+  "apks": [
+    {
+      "name": "bubblewrap-0.13.1-r0.apk",
+      "sha256": "c82b82c16a57d28deb7ac16cd17f04125b429678a02c428673a1a3dfe446a866",
+      "license": "LGPL-2.1-or-later",
+      "homepage": "https://github.com/containers/bubblewrap",
+      "upstreamSource": "https://github.com/containers/bubblewrap/releases/download/v0.13.1/bubblewrap-0.13.1.tar.xz",
+      "aportsCommit": "052fd5f5ebf9ec50896aa66c73132a5acfd3a750"
+    },
+    {
+      "name": "libcap2-2.78-r1.apk",
+      "sha256": "0e2064f53b779f6b9ef08e6a35bf0b39c5cff1da796c1e9d74ce7acfa2ee5d59",
+      "license": "BSD-3-Clause OR GPL-2.0-only",
+      "homepage": "https://sites.google.com/site/fullycapable/",
+      "upstreamSource": "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz",
+      "aportsCommit": "7daca2f1f7480ef116712b7763095bc5b2937838"
+    }
+  ],
+  "files": [
+    {
+      "apk": "bubblewrap-0.13.1-r0.apk",
+      "from": "usr/bin/bwrap",
+      "to": "bin/bwrap.real",
+      "mode": 493,
+      "sha256": "712f21f5218346396e7ce5dc30458cdb49dce5897268ae71f47a7d8a8624dffd"
+    },
+    {
+      "apk": "libcap2-2.78-r1.apk",
+      "from": "usr/lib/libcap.so.2.78",
+      "to": "lib/libcap.so.2",
+      "mode": 420,
+      "sha256": "486d19bd22af5bea3371c8ba6003b52a689f67f4c55b88759f17d8aa3ca139d0"
+    }
+  ]
+}

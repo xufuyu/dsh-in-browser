@@ -1,0 +1,4 @@
+# vendored/ 是 nodejs/node 上游文件的逐字节拷贝（fetch-node-tests.mjs 拷完会用 git blob 哈希逐一校验）。
+# 禁止任何 EOL 转换：本仓库在 Windows 上 core.autocrlf=true，若按文本处理，checkout 会把 LF 换成
+# CRLF，"逐字节 vendor" 与 vendored-manifest.json 的 sha256 就都不成立了。
+vendored/** -text

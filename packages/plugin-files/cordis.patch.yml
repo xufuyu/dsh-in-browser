@@ -1,0 +1,8 @@
+# @dshweb/files 作为**普通 bundle** 被选中时插入的 Loader 行（见 package.json 的 dsh.bundle）。
+#
+# DSHWeb 的默认启用走的是「--patch overlay」：镜像装配会把 dshweb-files.patch.yml 拷到
+# /opt/dsh/dshweb/files.patch.yml，启动器把它作为 patchFiles 交给 runProfile。
+# 这份文件留给「按普通 bundle 安装/启用」的路径。
+- insert:
+    - id: dshweb-files
+      name: "@dshweb/files"

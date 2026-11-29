@@ -1,0 +1,30 @@
+{
+  "name": "@dshweb/image",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "把官方 DSH 装成运行时树 → 按依赖图装配唯一的镜像目录（/opt/dsh）→ 封成树容器（含 guest 侧 capd）",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "tree": "node src/install.ts",
+    "build": "node src/build/index.ts",
+    "client": "node src/build/client-bundles.ts",
+    "client:check": "node src/build/client-bundles.ts --check",
+    "capd": "node src/capd.ts",
+    "blob": "node src/build/tree-blob.ts",
+    "probe:capability": "node src/probe/capability.ts",
+    "clean": "node -e \"const f=require('node:fs');f.rmSync('.work',{recursive:true,force:true});f.rmSync('dsh/node_modules',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@dshweb/node-runtime": "workspace:*",
+    "pnpm": "10.18.3",
+    "unkernel": "catalog:"
+  },
+  "devDependencies": {
+    "npm": "10.9.4",
+    "rolldown": "^1.3.3",
+    "terser": "^5.51.4"
+  },
+  "license": "GPL-3.0-or-later"
+}

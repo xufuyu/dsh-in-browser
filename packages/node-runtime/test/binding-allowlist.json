@@ -1,0 +1,57 @@
+{
+  "$comment": "binding 覆盖门禁的显式 allowlist：bundle 里被引用、运行时没有注册、且能被公开内建模块触达的 internalBinding 名字，必须在这里登记一行原因，否则 test/binding-coverage.test.mjs 失败。不可达的缺失项（当前 signal_wrap / wasm_web_api / webstorage）只在测试报告里列出，不要求登记。修好一个就删掉对应行；条目对应的 binding 已被注册时测试只报 XPASS 提示，不拦 CI。",
+  "allowlist": [
+    {
+      "binding": "block_list",
+      "reason": "net.BlockList / dgram 的 BlockList 需要 C++ block_list 实现；net/dgram 里是惰性 require，require 不炸、调用这些 API 才抛（浏览器无出站 socket，该能力未实现）"
+    },
+    {
+      "binding": "heap_utils",
+      "reason": "只被 lib/v8.js 引用；node:v8 由 src/v8-shim.ts 整体替换，lib/v8.js 不执行 → 堆快照 API（getHeapSnapshot 等）不可用"
+    },
+    {
+      "binding": "internal_only_v8",
+      "reason": "只被 internal/heap_utils 引用，而 internal/heap_utils 只被 lib/v8.js 引用（v8 替身掩盖，同 heap_utils）"
+    },
+    {
+      "binding": "ipc_serdes",
+      "reason": "child_process 的 IPC 序列化；生产里 child_process 被 process shim 整体替换，lib/internal/child_process 不会加载"
+    },
+    {
+      "binding": "profiler",
+      "reason": "V8 profiler：internal/util.setupCoverageHooks（NODE_V8_COVERAGE + process.features.inspector 才调用）与 test coverage 用；浏览器里没有 V8 profiler"
+    },
+    {
+      "binding": "quic",
+      "reason": "node:quic 在 process.features.quic=false 时提前 return（实测 require('quic') 成功、导出 {}）；实验性 QUIC 的 C++ 侧未实现"
+    },
+    {
+      "binding": "serdes",
+      "reason": "lib/v8.js 的序列化 binding（v8 替身掩盖）；替身没有 DefaultSerializer，node:test 因此加载失败（已记 expected-builtin-failures）"
+    },
+    {
+      "binding": "sqlite",
+      "reason": "SQLite C++ binding 未实现；require('sqlite') 即抛 ERR_BINDING_NOT_IMPLEMENTED（诚实失败，已记 expected-builtin-failures）"
+    },
+    {
+      "binding": "url_pattern",
+      "reason": "native-shims 用原生 URL/URLSearchParams 替换 internal/url 与 url，lib 源码不执行；URLPattern 因此不可用（需要时另做 JS 实现）"
+    },
+    {
+      "binding": "v8",
+      "reason": "node:v8 由 src/v8-shim.ts 整体替换，lib/v8.js 不执行；替身没有序列化/堆快照 API（不是加载期缺口）"
+    },
+    {
+      "binding": "wasi",
+      "reason": "WASI C++ 实现不存在；node:wasi 的导出是惰性 getter，require 不炸，new WASI() 才抛（诚实失败）"
+    },
+    {
+      "binding": "watchdog",
+      "reason": "只被 internal/watchdog 引用，经 test→internal/process/pre_execution 链静态可达；--watchdog 是 Node 内部调试能力，浏览器里不可用"
+    },
+    {
+      "binding": "zlib",
+      "reason": "C++ zlib binding 未实现；zlib 公开模块由 fflate 替身替换，但 zlib/iter 会加载 internal/streams/iter/transform 并取该 binding（require('zlib/iter') 失败已记 expected-builtin-failures）"
+    }
+  ]
+}

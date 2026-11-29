@@ -1,0 +1,37 @@
+{
+  "name": "@dshweb/node-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "浏览器里的 Node 运行时：vendored Node lib + internalBinding 假面 + 模块加载器（不实现第二套标准库）",
+  "scripts": {
+    "build:lib": "node tools/build-node-lib.mjs",
+    "build:cli-options": "node tools/generate-cli-options.mjs",
+    "build:tls-wasm": "node tools/build-tls-wasm.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:upstream": "node test/upstream/runner.mjs",
+    "audit:bindings": "node test/lib/binding-audit.mjs",
+    "fetch:node-tests": "node tools/fetch-node-tests.mjs",
+    "fetch:node-tests:check": "node tools/fetch-node-tests.mjs --check",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "acorn": "^8.19.0",
+    "brotli": "1.3.3",
+    "fflate": "^0.8.3",
+    "fzstd": "0.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./src/*": "./src/*.ts",
+    "./fs-tree": "./src/fs-tree.ts",
+    "./net/doh": "./src/net/doh.ts",
+    "./net/capd-tcp": "./src/net/capd-tcp.ts",
+    "./package.json": "./package.json"
+  },
+  "license": "GPL-3.0-or-later"
+}

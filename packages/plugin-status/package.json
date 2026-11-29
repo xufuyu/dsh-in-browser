@@ -1,0 +1,32 @@
+{
+  "name": "@dshweb/status",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH in Browser 的设置页 section（内部 id 仍是 dshweb）：资源设置（vCPU/内存/数据盘/wisp）+ 运行监控 + 数据盘管理 + 关于；源码 TS/TSX，构建为单文件经典脚本。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node ../image/src/build/client-bundles.ts"
+  },
+  "license": "GPL-3.0-or-later"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@dshweb/app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "页面壳：启动 UI、VM/DSH Worker 编排、Service Worker 与同源预览代理",
+  "scripts": {
+    "worker:assets": "node build/copy-runtime-assets.ts",
+    "classic:build": "tsc -p tsconfig.classic.json",
+    "classic:check": "tsc -p tsconfig.classic.json --noEmit",
+    "dev": "pnpm run worker:assets && pnpm run classic:build && vite",
+    "build": "pnpm run worker:assets && pnpm run classic:build && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@dshweb/node-runtime": "workspace:*",
+    "@dshweb/runtime": "workspace:*",
+    "fflate": "^0.8.3",
+    "unkernel": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "vite": "^8.3.8"
+  },
+  "license": "GPL-3.0-or-later"
+}

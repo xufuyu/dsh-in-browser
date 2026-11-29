@@ -1,0 +1,15 @@
+{
+  "name": "@dshweb/tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "开发期工具：本地 wisp 服务器",
+  "scripts": {
+    "wisp": "node src/wisp-server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "license": "GPL-3.0-or-later"
+}

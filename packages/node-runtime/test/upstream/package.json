@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "commonjs",
+  "//": "上游用例按 Node 的 CJS 语义 vendored（`require('../common')`、`module.exports`），所以这一层显式声明 commonjs；不声明会继承 packages/node-runtime/package.json 的 type=module。"
+}

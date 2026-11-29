@@ -1,0 +1,15 @@
+# 这个文件让 pnpm 把**本目录**当成 workspace 根，于是：
+#   1. 它不会被仓库根的 `packages: [packages/*]` 接管（本目录是两层深）；
+#   2. `supportedArchitectures` 只影响这一棵树，不污染宿主上的其它包。
+#
+# 两条硬约束（踩过，见 docs/findings.md §2.6）：
+#   - 架构过滤**只**从这里读。别传 `--ignore-workspace`，那会让 pnpm 根本不读本文件。
+#   - `nodeLinker: hoisted` 同样只从这里读，CLI 覆盖无效。must 是真实目录而不是链接农场。
+packages: []
+
+nodeLinker: hoisted
+
+supportedArchitectures:
+  os: [linux]
+  cpu: [arm64]
+  libc: [musl]

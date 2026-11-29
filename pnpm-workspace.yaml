@@ -1,0 +1,38 @@
+packages:
+  - packages/*
+
+# 平台版本唯一来源：DSH 官方包与 unkernel VM 的 dependency spec 都写 `catalog:`。
+#
+# 升级 rc/unkernel 时只改这一节；`packages/image/src/install.ts` 直接读 `@deepseek-ai/dsh`
+# 这一条并校验镜像输入树的版本。没有出现在这里、却被某个子包要求的 DSH 包，会在
+# pnpm install 时报错。
+catalog:
+  "@deepseek-ai/dsh": 0.2.2-rc.5
+  "@deepseek-ai/dsh-base": 0.2.2-rc.5
+  "@deepseek-ai/dsh-web-app": 0.2.2-rc.5
+  "@deepseek-ai/dsh-web-frontend": 0.2.2-rc.5
+  "@deepseek-ai/dsh-experimental-webworker-runtime": 0.2.2-rc.5
+  "@deepseek-ai/dsh-client-web": 0.2.2-rc.5
+  "@deepseek-ai/dsh-util-crypto": 0.2.2-rc.5
+  "@deepseek-ai/dsh-api-gateway": 0.2.2-rc.5
+  "@deepseek-ai/dsh-app-boot": 0.2.2-rc.5
+  "@deepseek-ai/dsh-client-connection": 0.2.2-rc.5
+  "@deepseek-ai/dsh-client-file-upload": 0.2.2-rc.5
+  "@deepseek-ai/dsh-host-webserver": 0.2.2-rc.5
+  "@deepseek-ai/cordis": 4.1.0
+  "@deepseek-ai/dsh-system-prompt": 0.2.2-rc.5
+  "@deepseek-ai/dsh-ptc-runtime": 0.2.2-rc.5
+  # 浏览器里的 aarch64 VM；JSPI 需要 pinned Node 24。升级时同时检查 `allowBuilds.node`。
+  unkernel: 0.2.0-261125-cec0a49
+
+allowBuilds:
+  node: true # 拿到 Node 24 的二进制（unkernel 需要 JSPI，Node 22 没有）
+  "@deepseek-ai/dsh-subprocess-local": false
+  "@google/genai": false
+  koffi: false
+  node-pty: false
+  protobufjs: false
+  workerd: false # 只在 `wrangler dev` / `pages dev` 本地跑时用；deploy/r2 put 不需要
+minimumReleaseAgeExclude:
+  - "@deepseek-ai/*"
+  - unkernel@0.2.0-261125-cec0a49

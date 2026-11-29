@@ -1,0 +1,27 @@
+{
+  "name": "@dshweb/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "unkernel 机器生命周期、数据盘租约、capability broker/client、vm-worker 入口",
+  "exports": {
+    ".": "./src/index.ts",
+    "./session": "./src/session.ts",
+    "./bridge": "./src/bridge.ts",
+    "./machine": "./src/machine.ts",
+    "./protocol": "./src/protocol.ts",
+    "./pty-ids": "./src/pty-ids.ts",
+    "./capability/broker": "./src/capability/broker.ts",
+    "./capability/dsh-client": "./src/capability/dsh-client.ts",
+    "./capability/page-client": "./src/capability/page-client.ts",
+    "./vm-worker": "./src/vm-worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@dshweb/node-runtime": "workspace:*",
+    "unkernel": "catalog:"
+  },
+  "license": "GPL-3.0-or-later"
+}

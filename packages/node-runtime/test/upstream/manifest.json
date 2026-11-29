@@ -1,0 +1,760 @@
+{
+  "$comment": "上游用例清单。每条带 source：adapted = 早期离线转写（网络不可用时保留，语义等价但不是逐字节上游）；vendored = 从 nodejs/node v24.22.3 原样拷入 test/upstream/vendored/ 的真文件（tools/fetch-node-tests.mjs 可复现）。tier：pure = 纯 JS/运行时语义；shim = 运行时替换过实现的模块（只算 conformance）；unsupported = 依赖浏览器 Worker 里不存在的宿主能力，默认不跑。",
+  "sources": {
+    "adapted": {
+      "label": "离线转写（adapted）",
+      "note": "2026-11 环境无网络时按上游断言语义手写，保留用例名；与真上游可能已有漂移，作为历史基线保留。"
+    },
+    "vendored": {
+      "label": "上游原样文件（vendored）",
+      "note": "逐字节来自 nodejs/node tag；fetch 期联网，测试期离线（vendored/ 已在仓库里）。",
+      "upstream": {
+        "repository": "https://github.com/nodejs/node",
+        "ref": "v24.22.3",
+        "commit": "e63cab040c09d43ceef8cb35508c40044614e906",
+        "nodeVersion": "24.22.3",
+        "license": "MIT",
+        "licenseFile": "LICENSE",
+        "fetcher": "packages/node-runtime/tools/fetch-node-tests.mjs",
+        "provenance": "packages/node-runtime/test/upstream/vendored/PROVENANCE.md"
+      },
+      "layout": {
+        "root": "packages/node-runtime/test/upstream/vendored",
+        "testDir": "test",
+        "commonDir": "test/common",
+        "fixturesDir": "test/fixtures"
+      }
+    }
+  },
+  "files": [
+    {
+      "source": "adapted",
+      "file": "test-path-basename.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-dirname.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-extname.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-normalize.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-parse-format.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-resolve.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-path-relative.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-querystring.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-querystring-escape.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-buffer-alloc.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-buffer-from.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-buffer-indexof.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-events.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-events-once.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-string-decoder.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-util-format.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-util-inspect.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-util-inspect-iterator.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-util-inspect-symbol-key.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-util-types.js",
+      "tier": "pure"
+    },
+    {
+      "source": "adapted",
+      "file": "test-url-parse.js",
+      "tier": "shim"
+    },
+    {
+      "source": "adapted",
+      "file": "test-crypto-hash.js",
+      "tier": "shim"
+    },
+    {
+      "source": "adapted",
+      "file": "test-zlib-gzip.js",
+      "tier": "shim"
+    },
+    {
+      "source": "adapted",
+      "file": "test-worker-threads-basic.js",
+      "tier": "unsupported",
+      "reason": "worker_threads 在浏览器 Worker 里没有对应宿主能力（嵌套 Worker/SharedArrayBuffer 线程），本轮不跑"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-basename.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-dirname.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-extname.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-glob.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-isabsolute.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-join.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-normalize.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-parse-format.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-path-relative.js",
+      "tier": "pure",
+      "category": "path"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-url-parse-invalid-input.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-url-parse-query.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-url-relative.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-url-revokeobjecturl.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-url-urltooptions.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-urlpattern-types.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-urlpattern.js",
+      "tier": "shim",
+      "category": "url"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-querystring-escape.js",
+      "tier": "pure",
+      "category": "querystring"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-querystring-maxKeys-non-finite.js",
+      "tier": "pure",
+      "category": "querystring"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-querystring-multichar-separator.js",
+      "tier": "pure",
+      "category": "querystring"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-querystring.js",
+      "tier": "pure",
+      "category": "querystring"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-arraybuffer.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-ascii.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-badhex.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-bytelength.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-compare-offset.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-concat.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-copy.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-from.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-isutf8.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-iterator.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-parent-property.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-read.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-readint.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-slice.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-tojson.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-tostring.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-write.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-writeint.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-buffer-zero-fill.js",
+      "tier": "pure",
+      "category": "buffer"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-add-listeners.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-check-listener-leaks.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-errors.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-invalid-listener.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-listeners.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-max-listeners.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-method-names.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-modify-in-emit.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-once.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-prepend.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-event-emitter-remove-all-listeners.js",
+      "tier": "pure",
+      "category": "events"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-backpressure.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-duplex-readable-writable.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-event-names.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-inheritance.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-ispaused.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-objectmode-undefined.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-stream-pipe-cleanup-pause.js",
+      "tier": "pure",
+      "category": "stream"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-string-decoder.js",
+      "tier": "pure",
+      "category": "string_decoder"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-string-decoder-end.js",
+      "tier": "pure",
+      "category": "string_decoder"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-string-decoder-fuzz.js",
+      "tier": "pure",
+      "category": "string_decoder"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-format.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-inspect-getters-accessing-this.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-inspect-long-running.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-inherits.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-deprecate-invalid-code.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-exception-with-host-port.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-util-getcallsites-preparestacktrace.js",
+      "tier": "pure",
+      "category": "util"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-assert-async.js",
+      "tier": "pure",
+      "category": "assert"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-assert-calltracker-calls.js",
+      "tier": "pure",
+      "category": "assert"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-assert-calltracker-verify.js",
+      "tier": "pure",
+      "category": "assert"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-append-file-sync.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-chmod.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-chmod-mask.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-exists.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-existssync-false.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-mkdir-mode-mask.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-mkdir-rmdir.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-mkdtemp.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-opendir.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-promises-file-handle-stat.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-promises-file-handle-write.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-promises-readfile-with-fd.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-read-file-sync.js",
+      "tier": "pure",
+      "category": "fs",
+      "fixtures": [
+        "elipses.txt"
+      ]
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-read-optional-params.js",
+      "tier": "pure",
+      "category": "fs",
+      "fixtures": [
+        "x.txt"
+      ]
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-fs-write-sync.js",
+      "tier": "pure",
+      "category": "fs"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-convenience-methods.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-create-raw.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-empty-buffer.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-from-string.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-kmaxlength-rangeerror.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-no-stream.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-not-string-or-buffer.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-object-write.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-zlib-zero-byte.js",
+      "tier": "shim",
+      "category": "zlib"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-timers-args.js",
+      "tier": "pure",
+      "category": "timers"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-timers-clearImmediate.js",
+      "tier": "pure",
+      "category": "timers"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-timers-immediate.js",
+      "tier": "pure",
+      "category": "timers"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-timers-interval-throw.js",
+      "tier": "pure",
+      "category": "timers"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-http-parser.js",
+      "tier": "unsupported",
+      "category": "http",
+      "reason": "http_parser binding 已实现（task-32），但用例直接 require('_http_common')；运行时用户代码 loader 只把公开 builtin 名当内建模块，`_http_common` 这类下划线 lib 还没暴露（src/module-loader.ts 的 BUILTIN_NAMES，非本任务写作用域），先标 unsupported"
+    },
+    {
+      "source": "vendored",
+      "upstreamPath": "test/parallel/test-http-parser-free.js",
+      "tier": "unsupported",
+      "category": "http",
+      "reason": "用例走 http.get() 出站请求；运行时 http 是页面桥的假 server（http-shim），没有出站 socket，http.get 显式不可用，等 http 客户端能力落地再启用"
+    }
+  ]
+}

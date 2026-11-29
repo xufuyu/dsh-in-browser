@@ -1,0 +1,93 @@
+name: Deploy preview
+
+# 预览页由 CI 直接上传（Pages Direct Upload），不用 Pages 的 Git 集成：
+# Pages 单文件上限 25 MiB（tree 27.8 / erofs 25.4），构建也有 20 分钟超时。
+#
+# 两个超限产物不打进 Pages：先从 release 下载，再由 `deploy-preview.mjs` 上传到 R2，
+# 最后 `/images/*` 由 `functions/images/[[path]].ts` 同源代理。
+#
+# 一次性准备（见 README「部署」）：
+#   - R2 bucket：dsh-in-browser-blobs
+#   - Pages 项目：dsh-in-browser（Direct Upload）
+#   - secrets：CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
+#   - release：带 dsh-tree.bin + alpine.erofs（本地 image:blob / distro 构建后上传）
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_release:
+        description: "Release tag carrying dsh-tree.bin and alpine.erofs"
+        required: true
+        default: preview-assets-20261129
+      branch:
+        description: "Cloudflare Pages branch"
+        required: true
+        default: main
+
+concurrency:
+  group: deploy-preview-${{ inputs.branch }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_BUCKET: ${{ vars.R2_BUCKET || 'dsh-in-browser-blobs' }}
+      PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'dsh-in-browser' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # 官方 DSH 前端静态资源由 `dshFrontend` 构建插件从这棵树里取；不装它，
+      # `vite build` 会缺 /assets/**、manifest 与 icon。
+      - name: Install DSH image tree
+        run: pnpm image:tree
+
+      - name: Download image blobs from release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packages/image/dist
+          gh release download "${{ inputs.image_release }}" \
+            --pattern dsh-tree.bin \
+            --pattern alpine.erofs \
+            --dir packages/image/dist
+
+      # node-runtime 的 vendor/ 是 gitignore 的构建物，worker:assets 需要它。
+      - name: Build Node lib bundle
+        run: pnpm --filter @dshweb/node-runtime build:lib
+
+      - name: Build site
+        run: pnpm build
+
+      - name: Upload image blobs to R2
+        run: pnpm exec node packages/app/build/deploy-preview.mjs
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -euo pipefail
+          pnpm exec wrangler pages deploy packages/app/dist \
+            --project-name "$PAGES_PROJECT" \
+            --branch "${{ inputs.branch }}"

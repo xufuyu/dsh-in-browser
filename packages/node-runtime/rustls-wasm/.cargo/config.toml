@@ -1,0 +1,7 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+# getrandom 0.3 的后端选择：我们没有 OS 随机源，走 crate 里定义的
+# `__getrandom_v03_custom`（→ JS 的 crypto.getRandomValues）。
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="custom"']

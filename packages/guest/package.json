@@ -1,0 +1,8 @@
+{
+  "name": "@dshweb/guest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "进镜像的 guest 侧内容：boot.sh（补 node/pnpm 绝对路径链接、exec capd）",
+  "license": "GPL-3.0-or-later"
+}

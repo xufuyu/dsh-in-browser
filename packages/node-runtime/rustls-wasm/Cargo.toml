@@ -1,0 +1,35 @@
+[package]
+name = "dshweb-rustls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "rustls WASM wrapper for the dshweb browser Node runtime's node:tls shim"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# 版本钉死：与 `assets/rustls.wasm` 里留下的 registry 路径一致（rustls 0.23.46 /
+# rustls-rustcrypto 0.1.0-pre.0 / log 0.4.35）。升级时要重跑 build:tls-wasm 并过 probe。
+rustls = { version = "=0.23.46", default-features = false, features = ["std", "logging", "tls12"] }
+rustls-rustcrypto = "=0.1.0-pre.0"
+webpki-roots = "=1.0.12"
+# getrandom 0.3 的 custom 后端由 `.cargo/config.toml` 的
+# `--cfg getrandom_backend="custom"` 选中；本 crate 的 `__getrandom_v03_custom`
+# 负责接到 JS 的 crypto.getRandomValues。
+getrandom = "=0.3.4"
+log = "=0.4.35"
+# wasm32-unknown-unknown 上 rustls 的 `UnixTime::now` 只有 `web` feature 才有；
+# 它拉上游 `web-time`（wasm-bindgen 胶水），这里 patch 成本地替身（vendor/web-time）。
+rustls-pki-types = { version = "=1.16.0", features = ["web"] }
+
+[patch.crates-io]
+web-time = { path = "vendor/web-time" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
